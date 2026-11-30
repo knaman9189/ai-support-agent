@@ -36,21 +36,24 @@ The 18 eval tickets cover:
 
 ## How it works
 
-```
-ticket
-  │
-  ├─ 1. redact PII (cards, emails, phones, IBANs) before anything reaches a model or a log
-  ├─ 2. prompt-injection check  ─────────────────────────────► escalate (no tools run)
-  ├─ 3. triage: intent, priority, sentiment
-  ├─ 4. policy: security / data deletion  ───────────────────► escalate (always human)
-  ├─ 5a. order status / refund ─► tools with guardrails in code:
-  │        • ownership check (the email must match the order)
-  │        • auto-refund only under the amount limit and inside the refund window
-  │        • idempotent (no double refunds), every call written to an audit log
-  ├─ 5b. anything else ─► help-centre search on the actual question
-  │        • no article covers it ───────────────────────────► escalate (never guess)
-  │        • answer built only from the article, with citations
-  └─ 6. risk gate: upset customer / urgent / low confidence ─► draft_for_review
+```mermaid
+flowchart TD
+    T[Ticket] --> P[Redact PII<br/>cards, emails, phones, IBANs]
+    P --> J{Prompt injection?}
+    J -- yes --> H[Escalate to human<br/>no tools run]
+    J -- no --> TR[Triage: intent, priority, sentiment]
+    TR --> S{Security or data deletion?}
+    S -- yes --> H
+    S -- no --> O{Order status / refund?}
+    O -- yes, has order no. --> TL[Guarded tools in code<br/>ownership, refund limit + window,<br/>idempotent, audit log]
+    O -- yes, no order no. --> AS[Ask the customer for it]
+    O -- no --> K[Help-centre search]
+    K -- nothing relevant --> H
+    K -- found --> AN[Answer from the article<br/>with citations]
+    TL --> RG{Risk gate<br/>upset / urgent / low confidence}
+    AN --> RG
+    RG -- risky --> DR[Draft for human review]
+    RG -- ok --> AR[Auto-reply]
 ```
 
 **Design choice:** guardrails live in **code**, not in the prompt. The model never decides whether a refund is allowed. The refund tool checks ownership, amount and policy window itself, so no prompt (including an injected one) can talk it into breaking policy.
