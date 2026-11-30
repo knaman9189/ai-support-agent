@@ -1,0 +1,7 @@
+[
+ {"id": "ORD-1001", "customer_email": "maya@lumen.io", "status": "shipped", "item": "Team plan annual", "amount": 29.0, "currency": "USD", "days_ago": 4},
+ {"id": "ORD-1002", "customer_email": "li@quanta.ai", "status": "processing", "item": "Starter plan", "amount": 29.0, "currency": "USD", "days_ago": 2},
+ {"id": "ORD-1003", "customer_email": "sam@orbit.dev", "status": "delivered", "item": "Enterprise onboarding", "amount": 1200.0, "currency": "USD", "days_ago": 10},
+ {"id": "ORD-1004", "customer_email": "ana@helio.eu", "status": "delivered", "item": "Storage add-on", "amount": 40.0, "currency": "EUR", "days_ago": 45},
+ {"id": "ORD-1005", "customer_email": "tom@kiwi.nz", "status": "delivered", "item": "Starter plan", "amount": 29.0, "currency": "USD", "days_ago": 12}
+]
