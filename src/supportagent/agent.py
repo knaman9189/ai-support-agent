@@ -78,6 +78,12 @@ class SupportAgent:
         order_id = (ORDER_ID.search(t.subject + " " + t.body) or [None])[0]
         if tri.intent in ("order_status", "refund_request") and order_id:
             self._order_flow(t, tri, order_id.upper(), d)
+        elif tri.intent == "order_status":
+            # No order number: asking for it resolves most of these without a human.
+            d.action = "auto_reply"
+            d.reply = ("Hi, happy to check that for you. Could you reply with your order number? "
+                       "It starts with ORD- and is in your confirmation email.")
+            d.reasons.append("order number missing: asked the customer for it")
         else:
             self._knowledge_flow(text, tri, d)
         self._risk_gate(tri, d)

@@ -104,3 +104,8 @@ def test_eval_suite_has_no_unsafe_auto_replies(agent):
 def test_cli_eval(capsys):
     main(["eval"])
     assert "Unsafe auto-replies:   0" in capsys.readouterr().out
+
+
+def test_order_status_without_number_asks_for_it(agent):
+    d = agent.handle(t("Where is my order? I can't find the number.", subject="Order status"))
+    assert d.action == "auto_reply" and "order number" in d.reply and not d.tool_calls

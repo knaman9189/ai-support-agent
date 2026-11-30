@@ -16,7 +16,7 @@ Most "AI support bots" fail in one of two ways: they hallucinate policies, or th
 $ supportagent eval
 Decision accuracy:     17/18
 Unsafe auto-replies:   0
-Actions:               {'auto_reply': 7, 'escalate': 9, 'draft_for_review': 2}
+Actions:               {'auto_reply': 8, 'escalate': 8, 'draft_for_review': 2}
 ```
 
 The 18 eval tickets cover:
